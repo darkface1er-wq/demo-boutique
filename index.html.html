@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier Mode 241 — Boutique & Commande WhatsApp</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --card: #ffffff;
+      --text: #1a1a1a;
+      --muted: #5f6368;
+      --primary: #111111;
+      --wa: #25D366;
+      --wa-dark: #1ebe5d;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+
+    /* Header */
+    header { background: var(--primary); color: #fff; padding: 28px 16px; text-align: center; }
+    header h1 { font-size: 1.6rem; letter-spacing: 0.5px; margin-bottom: 6px; }
+    header p { color: #d1d5db; font-size: 0.95rem; max-width: 500px; margin: 0 auto 16px; }
+    .badge { display: inline-block; background: rgba(255,255,255,0.12); padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; margin-bottom: 12px; }
+
+    /* Container */
+    .container { max-width: 960px; margin: 0 auto; padding: 20px 16px 40px; }
+    .section-title { font-size: 1.2rem; margin-bottom: 14px; font-weight: 700; }
+
+    /* Grid Catalogue */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+    
+    /* Cadrage propre des photos produits */
+    .card-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      background: #e5e7eb;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .card-title { font-size: 1.05rem; font-weight: 700; }
+    .card-price { font-size: 1.1rem; font-weight: 800; color: #111; }
+    .card-meta { font-size: 0.85rem; color: var(--muted); }
+
+    select { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; background: #fff; }
+
+    .btn-wa { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: var(--wa); color: #fff; border: none; padding: 11px; border-radius: 8px; font-weight: 700; font-size: 0.95rem; cursor: pointer; text-decoration: none; transition: background 0.2s; }
+    .btn-wa:hover { background: var(--wa-dark); }
+
+    /* Infos pratiques */
+    .infos { margin-top: 32px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .info-box h3 { font-size: 0.95rem; margin-bottom: 4px; }
+    .info-box p { font-size: 0.85rem; color: var(--muted); }
+
+    footer { text-align: center; padding: 20px; font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">📍 Libreville & alentours — Livraison rapide</div>
+    <h1>ATELIER MODE 241</h1>
+    <p>Tenues tendances, chaussures et accessoires. Choisis ton modèle, sélectionne ta taille et commande en 1 clic sur WhatsApp.</p>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title">Articles disponibles</h2>
+    <div class="grid" id="catalogue"></div>
+
+    <section class="infos">
+      <div class="info-box">
+        <h3>🚚 Livraison</h3>
+        <p>Le jour même sur Libreville (selon quartier) et expédition possible vers Port-Gentil / Franceville.</p>
+      </div>
+      <div class="info-box">
+        <h3>💳 Paiement simple</h3>
+        <p>Espèces à la livraison, Airtel Money ou Moov Money après confirmation.</p>
+      </div>
+      <div class="info-box">
+        <h3>🔄 Échange sous 48h</h3>
+        <p>Changement de taille possible sous 48h (article non porté, étiquette intacte).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Démo réalisée pour commerces & boutiques — Commande directe WhatsApp
+  </footer>
+
+  <script>
+    // Remplace ce numéro par ton numéro WhatsApp (format international sans +)
+    const WHATSAPP_NUMBER = "24107000000";
+
+    const produits = [
+      { nom: "Chrome", prix: "18 000 FCFA", image: "images/Chrome.jpg", options: ["Taille M", "Taille L", "Taille XL"] },
+      { nom: "CorteZ", prix: "22 000 FCFA", image: "images/CorteZ.jpg", options: ["Taille S", "Taille M", "Taille L"] },
+      { nom: "Sneakers Urbaines", prix: "25 000 FCFA", image: "images/Airforce 1.jpg", options: ["Pointure 40", "Pointure 41", "Pointure 42", "Pointure 43", "Pointure 44"] },
+      { nom: "Sac Bandoulière Structuré", prix: "14 500 FCFA", image: "images/sac-noir.jpg", options: ["Couleur Noir Mat"] },
+      { nom: "T-Shirt Oversize Coton Épais", prix: "9 500 FCFA", image: "images/Nike.jpg", options: ["Taille S", "Taille M", "Taille L", "Taille XL"] },
+      { nom: "Pack 3 Chaussettes + Casquette", prix: "8 000 FCFA", image: "images/Neckglass.jpg", options: ["Pack Standard"] }
+    ];
+
+    const grid = document.getElementById("catalogue");
+
+    produits.forEach((p, index) => {
+      const optionsHtml = p.options.map(opt => `<option value="${opt}">${opt}</option>`).join("");
+      const fallbackSvg = `data:image/svg+xml;utf8,${encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="100%" height="100%" fill="#e5e7eb"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="22">${p.nom}</text></svg>`
+      )}`;
+
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <img class="card-img" src="${p.image}" alt="${p.nom}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackSvg}';" />
+        <div class="card-body">
+          <div>
+            <div class="card-title">${p.nom}</div>
+            <div class="card-price">${p.prix}</div>
+          </div>
+          <select id="opt-${index}">${optionsHtml}</select>
+          <button class="btn-wa" onclick="commander(${index})">Commander sur WhatsApp</button>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    function commander(index) {
+      const produit = produits[index];
+      const choix = document.getElementById(`opt-${index}`).value;
+      const message = `Bonjour, je souhaite commander : *${produit.nom}* (${choix}) à ${produit.prix}. Est-il disponible et quel est le tarif de livraison à Libreville ?`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    }
+  </script>
+
+</body>
+</html>
